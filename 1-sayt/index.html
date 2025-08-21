@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HomeTraining — Uy sharoitida mashqlar</title>
+    <meta name="description" content="HomeTraining: Uy sharoitida turli xonalarda bajariladigan mashqlar va ko'rsatmalar." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: #0b1020;
+            background: radial-gradient(1200px 600px at 90% -10%, rgba(85,111,255,.2), transparent 60%),
+                        radial-gradient(900px 500px at -10% 10%, rgba(0,200,255,.15), transparent 60%), #0b1020;
+            font-family: 'Inter', sans-serif;
+            color: #eaf2ff;
+        }
+        .section {
+            display: none;
+            animation: fade .25s ease-in;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: .3; transform: translateY(6px); }
+            to { opacity: 1; transform: none; }
+        }
+        .brand__logo {
+            background: conic-gradient(from 120deg, #6aa7ff, #9ef0ff);
+            box-shadow: 0 0 0 3px rgba(154,209,255,.2), 0 10px 30px rgba(85,111,255,.25);
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky top-5 z-50 mx-auto max-w-[900px] rounded-[50px] backdrop-blur-md bg-white/[.05] border border-white/[.08]">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between gap-3">
+            <a class="flex items-center gap-2 font-extrabold tracking-wide" href="#">
+                <div class="brand__logo w-9 h-9 rounded-full grid place-items-center font-extrabold" aria-hidden="true">
+                    <span class="text-sm -translate-y-[1px]">HT</span>
+                </div>
+                <div class="text-xl">HomeTraining</div>
+            </a>
+            <nav aria-label="Xonalar navigatsiyasi" class="flex flex-wrap gap-2">
+                <button class="tab px-4 py-2 bg-transparent border border-white/[.08] rounded-full text-[#8ea2c7] cursor-pointer transition-colors duration-200 font-semibold text-sm hover:border-white/[.18] hover:text-white/[.9]">Yotoqxona</button>
+                <button class="tab px-4 py-2 bg-transparent border border-white/[.08] rounded-full text-[#8ea2c7] cursor-pointer transition-colors duration-200 font-semibold text-sm hover:border-white/[.18] hover:text-white/[.9]">Zal</button>
+                <button class="tab px-4 py-2 bg-transparent border border-white/[.08] rounded-full text-[#8ea2c7] cursor-pointer transition-colors duration-200 font-semibold text-sm hover:border-white/[.18] hover:text-white/[.9]">Oshxona</button>
+                <button class="tab px-4 py-2 bg-transparent border border-white/[.08] rounded-full text-[#8ea2c7] cursor-pointer transition-colors duration-200 font-semibold text-sm hover:border-white/[.18] hover:text-white/[.9]">Hovli/Balkon</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-7">
+        <section class="grid md:grid-cols-[1.2fr_.8fr] gap-5 items-center">
+            <div class="bg-gradient-to-b from-white/[.03] to-white/[.01] border border-white/[.06] rounded-2xl p-6 shadow-2xl">
+                <h1 class="m-0 mb-2 text-[clamp(26px,3.5vw,42px)] leading-tight">Uyda samarali mashq qiling 🏠💪</h1>
+                <p class="m-0 text-[#8ea2c7]">To'rtta xona bo'yicha mashqlar to'plami. Xonani tanlang — kerakli asbob-uskunalar, bosqichma-bosqich ko'rsatmalar va xavfsizlik bo'yicha maslahatlarni o'qing.</p>
+                <div class="flex gap-2 mt-3" role="search">
+                    <input id="q" type="search" placeholder="Masalan: plank, oyoq, kardio..." aria-label="Mashq qidirish" class="w-full px-3 py-2 rounded-xl border border-white/[.1] bg-white/[.04] text-white focus:outline-none focus:ring-1 focus:ring-blue-400" />
+                    <button id="searchBtn" type="button" class="px-3 py-2 rounded-xl border border-white/[.15] bg-blue-500/[.2] text-white font-semibold cursor-pointer hover:bg-blue-500/[.3]">Qidirish</button>
+                </div>
+                <p class="mt-2 text-xs text-[#8ea2c7]">Maslahat: har bir mashq uchun 30–45 soniya, 10–15 takror yoki 3–4 aylana (circuit) bajarish mumkin. Isinish va sovushni unutmang.</p>
+            </div>
+            <div class="bg-gradient-to-b from-white/[.03] to-white/[.01] border border-white/[.06] rounded-2xl p-6 shadow-2xl">
+                <div class="flex flex-wrap gap-2" id="quickTags" aria-label="Tez teglar">
+                    <span class="pill text-xs px-3 py-1 border border-white/[.12] rounded-full text-blue-200/[.9] cursor-pointer hover:bg-blue-500/[.1]">Isinish</span>
+                    <span class="pill text-xs px-3 py-1 border border-white/[.12] rounded-full text-blue-200/[.9] cursor-pointer hover:bg-blue-500/[.1]">Kardio</span>
+                    <span class="pill text-xs px-3 py-1 border border-white/[.12] rounded-full text-blue-200/[.9] cursor-pointer hover:bg-blue-500/[.1]">Oyoq</span>
+                    <span class="pill text-xs px-3 py-1 border border-white/[.12] rounded-full text-blue-200/[.9] cursor-pointer hover:bg-blue-500/[.1]">Qo'l</span>
+                    <span class="pill text-xs px-3 py-1 border border-white/[.12] rounded-full text-blue-200/[.9] cursor-pointer hover:bg-blue-500/[.1]">Yadro (core)</span>
+                    <span class="pill text-xs px-3 py-1 border border-white/[.12] rounded-full text-blue-200/[.9] cursor-pointer hover:bg-blue-500/[.1]">Cho'zilish</span>
+                    <span class="pill text-xs px-3 py-1 border border-white/[.12] rounded-full text-blue-200/[.9] cursor-pointer hover:bg-blue-500/[.1]">Elka–orqa</span>
+                    <span class="pill text-xs px-3 py-1 border border-white/[.12] rounded-full text-blue-200/[.9] cursor-pointer hover:bg-blue-500/[.1]">Muvozanat</span>
+                </div>
+                <div class="mt-3 text-xs text-[#8ea2c7]">Teg ustiga bosib qidiruv oynasiga qo'shing.</div>
+            </div>
+        </section>
+
+        <section id="sec-yotoqxona" class="section mt-7">
+            <h2 class="text-2xl font-bold">Yotoqxona — sokin mashqlar</h2>
+            <p class="text-sm text-[#8ea2c7] mt-1">Jihozlar: gilam/yoqa, yostiq (ixtiyoriy). Shovqin kam bo'lgan mashqlar.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4" id="cards-yotoqxona"></div>
+        </section>
+
+        <section id="sec-zal" class="section mt-7">
+            <h2 class="text-2xl font-bold">Zal — umumiy kuchaytirish</h2>
+            <p class="text-sm text-[#8ea2c7] mt-1">Jihozlar: gilam, stul, devor, suv shishalari (gantellar o'rnida).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4" id="cards-zal"></div>
+        </section>
+
+        <section id="sec-oshxona" class="section mt-7">
+            <h2 class="text-2xl font-bold">Oshxona — tez va samarali</h2>
+            <p class="text-sm text-[#8ea2c7] mt-1">Jihozlar: stol cheti, devor, tayanch uchun kursi.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4" id="cards-oshxona"></div>
+        </section>
+
+        <section id="sec-hovli" class="section mt-7">
+            <h2 class="text-2xl font-bold">Hovli/Balkon — kardio</h2>
+            <p class="text-sm text-[#8ea2c7] mt-1">Jihozlar: bo'sh joy, arqon (ixtiyoriy), skameyka (ixtiyoriy).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4" id="cards-hovli"></div>
+        </section>
+
+        <div id="searchResults" class="section mt-7"></div>
+    </main>
+
+    <footer class="container mx-auto px-4 py-7 text-[#8ea2c7] border-t border-white/[.06]">
+        <div class="text-xs">© <span id="year"></span> HomeTraining. Sog'liq bo'yicha muammolaringiz bo'lsa, shifokor bilan maslahatlashing. Mashqlarni o'z holatingizga mos darajada bajaring.</div>
+        <div class="text-xs mt-1">© <span id="year_bottom"></span> Powred by |Hacker| Designed by |ChatGpt|</div>
+    </footer>
+    <script src="path/to/your/script.js"></script>
+</body>
+</html>
